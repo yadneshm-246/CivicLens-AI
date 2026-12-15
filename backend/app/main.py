@@ -18,8 +18,8 @@ UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 app = FastAPI(title="CivicLens AI API", version="1.0.0")
-origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
-app.add_middleware(CORSMiddleware, allow_origins=[origin, "http://127.0.0.1:5173"],
+origin = os.getenv("FRONTEND_ORIGIN", "https://civiclens-ai-ozyj.onrender.com/")
+app.add_middleware(CORSMiddleware, allow_origins=[origin, "https://civiclens-ai-ozyj.onrender.com/"],
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
 
